@@ -29,9 +29,5 @@ build:
 	poetry build
 
 # usage: `make release version=0.0.0`
-release:
-	make test
-	@echo ""
-	make lint
-	@echo ""
+release: test lint
 	./release.sh "$(version)"
