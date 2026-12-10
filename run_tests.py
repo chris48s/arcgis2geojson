@@ -467,6 +467,37 @@ class ArcGisToGeoJsonTests(unittest.TestCase):
         )
         self.assertEqual(output["geometry"]["type"], "Polygon")
 
+    def test_convert_empty_feature_array_to_featurecollection(self):
+        data = {"geometryType": "esriGeometryPoint", "features": []}
+        expected = {"type": "FeatureCollection", "features": []}
+        self.assertEqual(arcgis2geojson(data), expected)
+        self.assertEqual(json.loads(arcgis2geojson(json.dumps(data))), expected)
+
+    def test_empty_feature_array_does_not_override_existing_conversion(self):
+        inputs_and_outputs = (
+            (
+                {"x": 1, "y": 2, "features": []},
+                {"type": "Point", "coordinates": [1, 2]},
+            ),
+            (
+                {"attributes": {}, "geometry": None, "features": []},
+                {"type": "Feature", "properties": {}, "geometry": None},
+            ),
+            (
+                {"geometry": {"features": []}},
+                {"type": "Feature", "properties": None, "geometry": None},
+            ),
+            ([], {}),
+            ({"features": None}, {}),
+            ({"features": False}, {}),
+            ({}, {}),
+        )
+        for data, expected in inputs_and_outputs:
+            with self.subTest(data=data):
+                self.assertEqual(arcgis2geojson(data), expected)
+                self.assertEqual(json.loads(arcgis2geojson(json.dumps(data))), expected)
+        self.assertEqual(arcgis2geojson({"features": ()}), {})
+
     def test_convert_arcgis_feature_array_to_geojson_featurecollection(self):
         input = {
             "displayFieldName": "prop0",

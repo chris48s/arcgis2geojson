@@ -200,10 +200,14 @@ def getId(attributes, idAttribute=None):
 
 
 def arcgis2geojson(arcgis, idAttribute=None):
-    if isinstance(arcgis, str):
-        return json.dumps(convert(json.loads(arcgis), idAttribute))
-    else:
-        return convert(arcgis, idAttribute)
+    is_json = isinstance(arcgis, str)
+    data = json.loads(arcgis) if is_json else arcgis
+    result = convert(data, idAttribute)
+    if not result and isinstance(data, dict):
+        features = data.get("features")
+        if isinstance(features, list) and not features:
+            result = {"type": "FeatureCollection", "features": []}
+    return json.dumps(result) if is_json else result
 
 
 def convert(arcgis, idAttribute=None):
