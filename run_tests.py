@@ -467,6 +467,11 @@ class ArcGisToGeoJsonTests(unittest.TestCase):
         )
         self.assertEqual(output["geometry"]["type"], "Polygon")
 
+    def test_convert_empty_feature_array_to_featurecollection(self):
+        data = {"geometryType": "esriGeometryPoint", "features": []}
+        expected = {"type": "FeatureCollection", "features": []}
+        self.assertEqual(arcgis2geojson(data), expected)
+
     def test_convert_arcgis_feature_array_to_geojson_featurecollection(self):
         input = {
             "displayFieldName": "prop0",
