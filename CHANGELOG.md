@@ -1,5 +1,9 @@
 # Changelog
 
+## 📦 [3.1.4](https://pypi.python.org/pypi/arcgis2geojson/3.1.4) - 2026-12-13
+
+* Correctly handle empty FeatureCollection
+
 ## 📦 [3.1.3](https://pypi.python.org/pypi/arcgis2geojson/3.1.3) - 2026-09-26
 
 * Fix typo in true curve warning
