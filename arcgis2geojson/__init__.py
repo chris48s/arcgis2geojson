@@ -213,7 +213,7 @@ def convert(arcgis, idAttribute=None):
 
     geojson = {}
 
-    if "features" in arcgis and arcgis["features"]:
+    if "features" in arcgis and isinstance(arcgis["features"], list):
         geojson["type"] = "FeatureCollection"
         geojson["features"] = []
         for feature in arcgis["features"]:
