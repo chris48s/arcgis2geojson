@@ -33,7 +33,9 @@ def closeRing(coordinates):
     """
     checks if the first and last points of a ring are equal and closes the ring
     """
-    if not pointsEqual(coordinates[0], coordinates[len(coordinates) - 1]):
+    if coordinates and not pointsEqual(
+        coordinates[0], coordinates[len(coordinates) - 1]
+    ):
         coordinates.append(coordinates[0])
     return coordinates
 
