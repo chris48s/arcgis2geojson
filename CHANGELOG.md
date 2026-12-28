@@ -1,5 +1,9 @@
 # Changelog
 
+## 📦 [3.1.5](https://pypi.python.org/pypi/arcgis2geojson/3.1.5) - 2026-12-28
+
+* Skip empty rings instead of raising an exception during conversion
+
 ## 📦 [3.1.4](https://pypi.python.org/pypi/arcgis2geojson/3.1.4) - 2026-12-13
 
 * Correctly handle empty FeatureCollection
