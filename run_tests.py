@@ -280,6 +280,37 @@ class ArcGisToGeoJsonTests(unittest.TestCase):
         )
         self.assertEqual(output["type"], "Polygon")
 
+    def test_skip_empty_rings_in_convert_arcgis_polygon_to_geojson_polygon(self):
+        input = {
+            "rings": [
+                [],
+                [
+                    [-122.63, 45.52],
+                    [-122.57, 45.53],
+                    [-122.52, 45.50],
+                    [-122.49, 45.48],
+                    [-122.63, 45.52],
+                ],
+            ]
+        }
+
+        output = arcgis2geojson(input)
+        self.assertEqual(
+            output,
+            {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [-122.63, 45.52],
+                        [-122.49, 45.48],
+                        [-122.52, 45.50],
+                        [-122.57, 45.53],
+                        [-122.63, 45.52],
+                    ]
+                ],
+            },
+        )
+
     def test_close_rings_in_convert_arcgis_polygon_to_geojson_multipolygon(self):
         input = {
             "rings": [
